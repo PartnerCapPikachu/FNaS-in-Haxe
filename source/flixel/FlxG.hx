@@ -518,7 +518,7 @@ class FlxG
 		var max = game.numChildren;
 
 		index = FlxMath.maxAdd(index, indexModifier, max);
-		game.addChildAt(child, index);
+		game.addChildAt(FlxG.removeChild(child), index);
 		return child;
 	}
 

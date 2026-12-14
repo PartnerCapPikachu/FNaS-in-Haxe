@@ -104,7 +104,7 @@ class FlxGame extends Sprite
 	 * Amount of frames to "skip" for the game loop.
 	 * This is mainly used to ignore the first delta when a state is switched, which would otherwise have a spiked delta.
 	 */
-	var _skipFrames(default, null):Int = 0;
+	var _skipFrames(null, null):Int = 0;
 
 	/**
 	 * Total number of milliseconds elapsed since game start.
@@ -784,9 +784,6 @@ class FlxGame extends Sprite
 	{
 		if (_nextState != null)
 			switchState();
-
-		if (_skipFrames != 0)
-			return;
 
 		#if FLX_DEBUG
 		if (FlxG.debugger.visible)

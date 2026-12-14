@@ -32,7 +32,7 @@
 
 	<!-- haxelib git lime https://github.com/swordcubes-grave-of-shite/lime -->
 	<haxelib name="lime" version="git"/>
-	<haxelib name="openfl" version="9.3.3"/>
+	<haxelib name="openfl" version="9.5.2"/>
 	<haxelib name="flixel" version="5.6.1"/>
 
 	<!-- ______________________________ Haxedefines _____________________________ -->
@@ -100,6 +100,6 @@
 	<icon path="icons/icon32.png" size='32'/>
 
 	<!--Delete the unused-->
-	<postbuild cmd="del /Q /S icon.ico &amp; del /Q /S lime.ndll"/>
+	<postbuild cmd="del /Q /S icon.ico"/>
 
 </project>

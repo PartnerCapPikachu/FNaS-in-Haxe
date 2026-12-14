@@ -20,6 +20,11 @@ class Game extends FlxState
   var camSonic:Sprite;
   var camYoshi:Sprite;
 
+  var tailsStage:Int = 0;
+  var goldenSonicStage:Int = 0;
+
+  var sonicCurrentCamera(default, set):Int = 0;
+
   var camJUMP:FlxCamera;
   var camCCTV:FlxCamera;
   var camUI:FlxCamera;
@@ -53,7 +58,7 @@ class Game extends FlxState
     camButton.camera = camUI;
     camButton.setHitboxSize(camButton.width, camButton.height);
     camButton.x = FlxG.width * 0.5 - camButton.width * 0.5;
-    camButton.y = FlxG.height - camButton.height * 2;
+    camButton.y = FlxG.height - camButton.height - 20;
     add(camButton);
     camButton.onHitboxHit = ()->{
       var wasvis:Bool = camCCTV.visible;
@@ -75,6 +80,19 @@ class Game extends FlxState
     for (i in 1...12) restaurant.animation.addByPrefix('${i-1}', 'Camera${i}_', 24, false);
     restaurant.play('0', false, false, 0, false);
     add(restaurant);
+
+    camSonic = new Sprite();
+    camSonic.camera = camCCTV;
+    camSonic.frames = AssetManager.getSparrow('Camera/sonic');
+    camSonic.animation.addByPrefix('0', 'Camera1_', 24, false);
+    camSonic.animation.addByPrefix('1', 'Camera2_', 24, false);
+    camSonic.animation.addByPrefix('2', 'Camera3_', 24, false);
+    camSonic.animation.addByPrefix('3', 'Camera4_', 24, false);
+    camSonic.animation.addByPrefix('5', 'Camera6_', 24, false);
+    camSonic.animation.addByPrefix('8', 'Camera9_', 24, false);
+    camSonic.animation.addByPrefix('10', 'Camera11_', 24, false);
+    camSonic.play('0', false, false, 0, false);
+    add(camSonic);
 
     map = new Sprite(0, 0, AssetManager.getImage('Camera/map'));
     map.camera = camCCTV;
@@ -108,7 +126,7 @@ class Game extends FlxState
       butt.animation.addByIndices('', 'cam', [i], '', 24, false);
       butt.play('');
       butt.setHitboxSize(butt.width, butt.height);
-      butt.onHitboxHit = ()->curCam=i;
+      butt.onHitboxHit = ()->if(curCam!=i)curCam=i;
       butt.clickToTrigger = true;
       add(butt);
       mapButtons.push(butt);
@@ -117,13 +135,39 @@ class Game extends FlxState
     curCam = 0;
   }
 
+  var _test:Int = 0;
+  override function update(elapsed:Float):Void
+  {
+    super.update(elapsed);
+
+    if (++_test > 120 && (_test = 0) == 0)
+    {
+      ++sonicCurrentCamera;
+    }
+  }
+
   function set_curCam(index:Int):Int
   {
     mapButtons[curCam].color = FlxColor.WHITE;
     mapButtons[index].color = FlxColor.LIME;
 
-    restaurant.play('$index', false, false, 0, false);
+    var frame:Int = 0;
+    if (index == 2) // This is Tails' camera.
+      frame = tailsStage;
+    else if (index == 9) // This is the West Hall Corner camera.
+      frame = goldenSonicStage;
+
+    restaurant.play('$index', false, false, frame, false);
+    camSonic.visible = index == sonicCurrentCamera && camSonic.animation.exists('$index');
 
     return curCam = index;
+  }
+
+  function set_sonicCurrentCamera(cam:Int):Int
+  {
+    camSonic.play('$cam', false, false, 0, false);
+    camSonic.visible = cam == curCam && camSonic.animation.exists('$cam');
+
+    return sonicCurrentCamera = cam;
   }
 }

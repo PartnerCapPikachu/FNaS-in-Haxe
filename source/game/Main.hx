@@ -47,6 +47,6 @@ class Main extends openfl.display.Sprite
   {
     super();
     addChild(new FlxGame(500, 500, Init, 60, 60, false, #if FLX_DEBUG false #else true #end));
-    addChild(new game.display.FPS());
+    #if !FLX_DEBUG addChild(new game.display.FPS()); #end
   }
 }
