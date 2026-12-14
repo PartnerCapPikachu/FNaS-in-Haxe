@@ -36,7 +36,7 @@ jobs:
       - name: Compile
         run: |
         haxelib fixrepo
-        haxelib run lime build windows --app-version="0.0.1-${{github.run_id}}
+        haxelib run lime build windows --app-version="0.0.1-${{github.run_id}}"
   
       - name: Publish Artifact
         uses: actions/upload-artifact@v4.3.4
