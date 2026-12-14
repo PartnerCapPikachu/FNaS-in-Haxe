@@ -17,19 +17,17 @@ jobs:
 
       - uses: krdlab/setup-haxe@master
         with:
-          haxe-version: 4.3.4
+          haxe-version: 4.3.7
 
       - name: Install Haxelib
         run: |
-          haxelib setup C:/haxelib --quiet
-          haxelib --global update haxelib --quiet
+          haxelib setup C:/haxelib
           haxelib install hxcpp --quiet
           haxelib install format --quiet
           haxelib install hxp --quiet
           haxelib git lime https://github.com/swordcubes-grave-of-shite/lime --quiet
           haxelib install openfl 9.5.2 --quiet
           haxelib install flixel 5.6.1 --quiet
-          haxelib fixrepo
   
       - name: Create Version Tag
         run: echo "${{github.run_id}}" > VERSION
