@@ -17,13 +17,13 @@ jobs:
 
       - uses: krdlab/setup-haxe@master
         with:
-          haxe-version: 4.3.4
+          haxe-version: 4.3.7
 
       - name: Install Haxelib
         run: |
-          haxelib setup C:/haxelib
-          haxelib --global update haxelib --quiet
-          haxelib install hxcpp --quiet
+          haxelib --global update haxelib --quiet --skip-dependencies
+          haxelib setup C:/haxelib --quiet --skip-dependencies
+          haxelib install hxcpp --quiet --skip-dependencies
           haxelib install format --quiet --skip-dependencies
           haxelib install hxp --quiet --skip-dependencies
           haxelib git lime https://github.com/swordcubes-grave-of-shite/lime --quiet --skip-dependencies
@@ -34,7 +34,7 @@ jobs:
         run: echo "${{github.run_id}}" > VERSION
 
       - name: Compile
-        run: haxelib run lime build windows --app-version="0.0.1-${{ github.run_id}}" -release
+        run: haxelib run lime build windows --app-version="0.0.1-${{github.run_id}}" -release
   
       - name: Publish Artifact
         uses: actions/upload-artifact@v4.3.4
