@@ -21,8 +21,8 @@ jobs:
 
       - name: Install Haxelib
         run: |
-          haxelib --global update haxelib --quiet --skip-dependencies
           haxelib setup C:/haxelib --quiet --skip-dependencies
+          haxelib --global update haxelib --quiet --skip-dependencies
           haxelib install hxcpp --quiet --skip-dependencies
           haxelib install format --quiet --skip-dependencies
           haxelib install hxp --quiet --skip-dependencies
